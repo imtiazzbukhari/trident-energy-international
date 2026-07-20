@@ -6,11 +6,10 @@ import {
   createAdminToken,
   findUserByUsername,
   getEnvAdminFallback,
-  hashAdminPassword,
   recordLogin,
+  upsertBootstrapAdmin,
   verifyUserPassword,
 } from "@/cms/auth";
-import { newId, updateDatabase } from "@/cms/store";
 
 const attempts = new Map<string, { count: number; reset: number }>();
 
@@ -47,30 +46,28 @@ export async function POST(request: Request) {
 
   const username = String(body.username || "").trim();
   const password = String(body.password || "");
-  let user = await findUserByUsername(username);
   const env = getEnvAdminFallback();
 
-  if (!user && username === env.username && password === env.password) {
-    const passwordHash = await hashAdminPassword(password);
-    const id = newId("user");
-    await updateDatabase((d) => {
-      d.users = [
-        {
-          id,
-          username: env.username,
-          name: "Super Admin",
-          email: "admin@tridentenergy.com",
-          role: "super_admin",
-          passwordHash,
-          active: true,
-          twoFactorEnabled: false,
-          createdAt: new Date().toISOString(),
-          updatedAt: new Date().toISOString(),
-        },
-        ...d.users.filter((u) => u.username !== env.username),
-      ];
-    });
-    user = await findUserByUsername(username);
+  let user = await findUserByUsername(username);
+
+  /*
+   * Bootstrap / reconcile:
+   * - createDefaultDatabase() used to seed username "admin" with a HARDCODED
+   *   password hash (TridentAdmin2026!), ignoring ADMIN_PASSWORD on Vercel.
+   * - Env bootstrap previously ran only when NO user existed, so once the
+   *   default user was seeded, ADMIN_PASSWORD was never applied.
+   * - If the submitted credentials match ADMIN_USERNAME + ADMIN_PASSWORD,
+   *   create the user or reset that user's password hash to the env password.
+   */
+  const isEnvBootstrapLogin =
+    username === env.username && password === env.password;
+
+  if (isEnvBootstrapLogin) {
+    const passwordOk = user ? await verifyUserPassword(user, password) : false;
+    if (!user || !passwordOk) {
+      // Returns the updated user object directly — do not re-read request cache.
+      user = await upsertBootstrapAdmin(password);
+    }
   }
 
   if (!user || !(await verifyUserPassword(user, password))) {

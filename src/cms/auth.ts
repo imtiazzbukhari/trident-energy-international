@@ -130,10 +130,60 @@ export async function recordLogin(
   });
 }
 
-/** Legacy env fallback for bootstrap if users table empty. */
+/** Credentials used to bootstrap the first super_admin. Plain text from env. */
 export function getEnvAdminFallback() {
   return {
-    username: process.env.ADMIN_USERNAME || "admin",
+    username: (process.env.ADMIN_USERNAME || "admin").trim(),
     password: process.env.ADMIN_PASSWORD || "TridentAdmin2026!",
+    /** True when ADMIN_PASSWORD was explicitly set in the environment. */
+    passwordFromEnv: Boolean(process.env.ADMIN_PASSWORD),
   };
+}
+
+/**
+ * Create or update the bootstrap admin so Vercel env credentials always work.
+ * Call only after verifying the submitted password equals ADMIN_PASSWORD (or default).
+ * Returns the user object directly (does not re-read the request-scoped DB cache).
+ */
+export async function upsertBootstrapAdmin(plainPassword: string): Promise<CmsUser> {
+  const { username } = getEnvAdminFallback();
+  const passwordHash = await hashAdminPassword(plainPassword);
+  const now = new Date().toISOString();
+
+  let result: CmsUser | null = null;
+
+  await updateDatabase((d) => {
+    const existing = d.users.find((u) => u.username === username);
+    if (existing) {
+      const updated: CmsUser = {
+        ...existing,
+        passwordHash,
+        active: true,
+        role: existing.role === "viewer" ? "super_admin" : existing.role,
+        updatedAt: now,
+      };
+      d.users = d.users.map((u) => (u.username === username ? updated : u));
+      result = updated;
+    } else {
+      const created: CmsUser = {
+        id: newId("user"),
+        username,
+        name: "Super Admin",
+        email: "admin@tridentenergy.com",
+        role: "super_admin",
+        passwordHash,
+        active: true,
+        twoFactorEnabled: false,
+        createdAt: now,
+        updatedAt: now,
+      };
+      d.users = [created, ...d.users];
+      result = created;
+    }
+  });
+
+  if (!result) {
+    throw new Error("Failed to upsert bootstrap admin");
+  }
+  return result;
 }

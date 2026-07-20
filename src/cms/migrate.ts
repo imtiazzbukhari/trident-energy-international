@@ -429,7 +429,7 @@ export function migrateDatabase(raw: unknown): CmsDatabase {
     next.users = [
       {
         id: "user-super",
-        username: process.env.ADMIN_USERNAME || "admin",
+        username: process.env.ADMIN_USERNAME?.trim() || "admin",
         name: "Super Admin",
         email: "admin@tridentenergy.com",
         role: "super_admin",

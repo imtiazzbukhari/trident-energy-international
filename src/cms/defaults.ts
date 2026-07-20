@@ -505,11 +505,15 @@ export function createDefaultDatabase(): CmsDatabase {
     users: [
       {
         id: "user-super",
-        username: "admin",
+        username: process.env.ADMIN_USERNAME?.trim() || "admin",
         name: "Super Admin",
         email: "admin@tridentenergy.com",
         role: "super_admin",
-        passwordHash: hashSync("TridentAdmin2026!", 12),
+        // Use ADMIN_PASSWORD from env when seeding a fresh DB (Vercel).
+        passwordHash: hashSync(
+          process.env.ADMIN_PASSWORD || "TridentAdmin2026!",
+          12
+        ),
         active: true,
         twoFactorEnabled: false,
         createdAt: ts,
