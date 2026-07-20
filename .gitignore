@@ -30,8 +30,19 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
+# env files — never commit secrets
+.env
+.env.local
+.env.*.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# CMS — local JSON / uploads are legacy; production uses Postgres + Blob
+/public/uploads/*
+!/public/uploads/.gitkeep
+/cms-data/*.tmp
+/cms-data/database.json
 
 # vercel
 .vercel
@@ -39,3 +50,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# prisma
+prisma/*.db
+prisma/*.db-journal
+
+# archives / local scratch (not part of deploy)
+/_archive

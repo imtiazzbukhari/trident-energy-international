@@ -1,0 +1,14 @@
+{
+  "buildCommand": "npm run vercel-build",
+  "framework": "nextjs",
+  "crons": [
+    {
+      "path": "/api/cron/backup?trigger=daily",
+      "schedule": "0 3 * * *"
+    },
+    {
+      "path": "/api/cron/backup?trigger=weekly",
+      "schedule": "0 4 * * 0"
+    }
+  ]
+}
