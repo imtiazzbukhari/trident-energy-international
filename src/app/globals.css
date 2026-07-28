@@ -67,6 +67,20 @@ html[data-locale="zh"] .section-title {
   box-sizing: border-box;
 }
 
+/* Tailwind v4 dropped button cursor:pointer — restore for interactive UI */
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+a[href],
+summary,
+label[for],
+input[type="button"]:not(:disabled),
+input[type="submit"]:not(:disabled),
+input[type="reset"]:not(:disabled),
+input[type="file"]:not(:disabled),
+select:not(:disabled) {
+  cursor: pointer;
+}
+
 html {
   scroll-behavior: smooth;
 }

@@ -15,6 +15,84 @@ export type IndustryPartner = {
 
 export const industryPartners: IndustryPartner[] = [
   {
+    slug: "adnoc",
+    name: "ADNOC",
+    shortName: "ADNOC",
+    logo: "/images/trusted/adnoc.png",
+    region: "Abu Dhabi, UAE",
+    sector: "Oil, gas & energy",
+    summary:
+      "Supporting ADNOC’s energy operations with resilient critical power for facilities that cannot afford interruption.",
+    about:
+      "ADNOC is one of the world’s leading energy producers, operating across upstream, midstream, and downstream value chains. Continuous, high-quality power is essential for production sites, control rooms, and digital operations.",
+    relationship:
+      "Trident partners with energy-sector stakeholders on UPS, backup architectures, and lifecycle services that protect uptime across ADNOC-related industrial and operational environments.",
+    deals: [
+      {
+        title: "Industrial critical power packages",
+        detail:
+          "Engineered UPS and backup solutions for energy facilities, control systems, and operational hubs.",
+      },
+      {
+        title: "Reliability modernization programs",
+        detail:
+          "Staged upgrades that improve power continuity while minimizing disruption to live operations.",
+      },
+    ],
+    investments: [
+      {
+        title: "Energy-sector delivery capability",
+        detail:
+          "Investment in engineering and commissioning teams experienced with industrial energy environments.",
+      },
+      {
+        title: "Lifecycle readiness",
+        detail:
+          "Parts, monitoring, and service models aligned with high-availability energy operations.",
+      },
+    ],
+    focus: ["Critical Power", "UPS Systems", "Industrial Uptime"],
+  },
+  {
+    slug: "saudi-aramco",
+    name: "Saudi Aramco",
+    shortName: "Saudi Aramco",
+    logo: "/images/trusted/saudi-aramco.png",
+    region: "Kingdom of Saudi Arabia",
+    sector: "Oil, gas & energy",
+    summary:
+      "Aligned with Saudi Aramco’s scale of operations through mission-critical power and storage solutions.",
+    about:
+      "Saudi Aramco is a global energy leader with vast industrial infrastructure. Reliable electrical systems protect production, refining, and digital operations across complex sites.",
+    relationship:
+      "Trident supports energy-industry programs with critical power, storage, and lifecycle services designed for always-on industrial environments.",
+    deals: [
+      {
+        title: "Mission-critical facility power",
+        detail:
+          "High-availability UPS architectures for control rooms, data facilities, and industrial operations.",
+      },
+      {
+        title: "Storage and backup depth",
+        detail:
+          "Battery energy storage integration that extends resilience for priority loads.",
+      },
+    ],
+    investments: [
+      {
+        title: "GCC industrial coverage",
+        detail:
+          "Expanded regional delivery and service capacity for large energy infrastructure programs.",
+      },
+      {
+        title: "Engineering standards alignment",
+        detail:
+          "Processes and documentation matched to industrial energy project expectations.",
+      },
+    ],
+    focus: ["Critical Power", "Battery Storage", "Industrial Facilities"],
+  },
+  {
     slug: "abu-dhabi",
     name: "Abu Dhabi",
     shortName: "Abu Dhabi",

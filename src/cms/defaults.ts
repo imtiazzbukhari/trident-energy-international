@@ -250,12 +250,12 @@ export function createDefaultDatabase(): CmsDatabase {
       { id: "hs-industries", key: "industries", label: "Industries", enabled: true },
       { id: "hs-tech", key: "techLeader", label: "Capabilities", enabled: true },
       { id: "hs-people", key: "people", label: "People & Culture", enabled: true },
-      { id: "hs-news", key: "news", label: "Latest News", enabled: true },
+      { id: "hs-news", key: "news", label: "Latest News", enabled: false },
       {
         id: "hs-technology",
         key: "technology",
         label: "Technology Banner",
-        enabled: true,
+        enabled: false,
       },
       {
         id: "hs-trusted",

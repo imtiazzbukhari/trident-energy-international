@@ -3,14 +3,14 @@ import { Hero } from "@/components/sections/Hero";
 import { Industries } from "@/components/sections/Industries";
 import { TechLeader } from "@/components/sections/TechLeader";
 import { PeopleCulture } from "@/components/sections/PeopleCulture";
-import { LatestNews } from "@/components/sections/LatestNews";
-import { TechnologyBanner } from "@/components/sections/TechnologyBanner";
 import { TrustedBy } from "@/components/sections/TrustedBy";
 import { GetInTouch } from "@/components/sections/GetInTouch";
 import { homeMetadata } from "@/lib/seo";
 import { getHomePayload } from "@/cms/public";
 
 export const metadata = homeMetadata();
+
+const HIDDEN_HOME_SECTIONS = new Set(["stats", "news", "technology"]);
 
 export default async function HomePage() {
   const { hero, industries, homepage } = await getHomePayload();
@@ -22,20 +22,16 @@ export default async function HomePage() {
         { key: "industries", enabled: true },
         { key: "techLeader", enabled: true },
         { key: "people", enabled: true },
-        { key: "news", enabled: true },
-        { key: "technology", enabled: true },
         { key: "trustedBy", enabled: true },
         { key: "contact", enabled: true },
       ]
-  ).filter((s) => s.enabled && s.key !== "stats");
+  ).filter((s) => s.enabled && !HIDDEN_HOME_SECTIONS.has(s.key));
 
   const map: Record<string, ReactNode> = {
     hero: <Hero cms={hero} />,
     industries: <Industries cmsItems={industries} />,
     techLeader: <TechLeader />,
     people: <PeopleCulture />,
-    news: <LatestNews />,
-    technology: <TechnologyBanner />,
     trustedBy: <TrustedBy />,
     contact: <GetInTouch />,
   };
