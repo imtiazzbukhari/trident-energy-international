@@ -48,7 +48,7 @@ export function Industries({
   };
 
   return (
-    <section className="bg-white pb-10 sm:pb-12" data-reveal>
+    <section className="bg-white pt-14 pb-10 sm:pt-16 sm:pb-12 lg:pt-20" data-reveal>
       <Container>
         <div className="mb-12 flex items-end justify-between gap-8 lg:mb-14">
           <div className="min-w-0 max-w-[46rem] flex-1">

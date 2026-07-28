@@ -73,7 +73,7 @@ const trustedBySection = () => ({
 
 const defaultHomepage = () => [
   { id: "hs-hero", key: "hero", label: "Hero", enabled: true },
-  { id: "hs-stats", key: "stats", label: "Financial Results", enabled: true },
+  { id: "hs-stats", key: "stats", label: "Financial Results", enabled: false },
   { id: "hs-industries", key: "industries", label: "Industries", enabled: true },
   { id: "hs-tech", key: "techLeader", label: "Capabilities", enabled: true },
   { id: "hs-people", key: "people", label: "People & Culture", enabled: true },

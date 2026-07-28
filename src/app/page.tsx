@@ -1,6 +1,5 @@
 import { Fragment, type ReactNode } from "react";
 import { Hero } from "@/components/sections/Hero";
-import { CompanyStats } from "@/components/sections/CompanyStats";
 import { Industries } from "@/components/sections/Industries";
 import { TechLeader } from "@/components/sections/TechLeader";
 import { PeopleCulture } from "@/components/sections/PeopleCulture";
@@ -20,7 +19,6 @@ export default async function HomePage() {
     ? homepage
     : [
         { key: "hero", enabled: true },
-        { key: "stats", enabled: true },
         { key: "industries", enabled: true },
         { key: "techLeader", enabled: true },
         { key: "people", enabled: true },
@@ -29,11 +27,10 @@ export default async function HomePage() {
         { key: "trustedBy", enabled: true },
         { key: "contact", enabled: true },
       ]
-  ).filter((s) => s.enabled);
+  ).filter((s) => s.enabled && s.key !== "stats");
 
   const map: Record<string, ReactNode> = {
     hero: <Hero cms={hero} />,
-    stats: <CompanyStats />,
     industries: <Industries cmsItems={industries} />,
     techLeader: <TechLeader />,
     people: <PeopleCulture />,
