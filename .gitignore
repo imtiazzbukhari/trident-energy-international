@@ -57,3 +57,9 @@ prisma/*.db-journal
 
 # archives / local scratch (not part of deploy)
 /_archive
+
+# Generated Website PDF clone — can exceed GitHub's 100MB file limit.
+# Keep locally via `npm run website-pdf`; do not commit.
+/public/downloads/Trident-Energy-International-Website.pdf
+/public/downloads/Trident-Energy-International-Website.pdf.raw.pdf
+/public/downloads/.website-pdf-pages/
