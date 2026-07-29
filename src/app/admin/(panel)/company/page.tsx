@@ -8,6 +8,7 @@ import { MediaField } from "@/components/admin/MediaPicker";
 import { adminFetch } from "@/components/admin/useAdminApi";
 import { useToast } from "@/components/admin/Toast";
 import {
+  WEBSITE_PDF_BLOB_PATHNAME,
   WEBSITE_PDF_MISSING_MESSAGE,
   WEBSITE_PDF_NAME,
   getWebsitePdfPublicUrl,
@@ -54,7 +55,9 @@ const fields: {
 export default function CompanyPage() {
   const [data, setData] = useState<CompanyProfile | null>(null);
   const [saving, setSaving] = useState(false);
-  const [pdfBusy, setPdfBusy] = useState<"download" | "generate" | null>(null);
+  const [pdfBusy, setPdfBusy] = useState<
+    "download" | "generate" | "upload" | null
+  >(null);
   const { notify } = useToast();
 
   useEffect(() => {
@@ -138,6 +141,27 @@ export default function CompanyPage() {
     }
   };
 
+  const uploadWebsitePdf = async (file: File | null) => {
+    if (!file) return;
+    setPdfBusy("upload");
+    try {
+      const { upload } = await import("@vercel/blob/client");
+      const blob = await upload(WEBSITE_PDF_BLOB_PATHNAME, file, {
+        access: "public",
+        contentType: "application/pdf",
+        handleUploadUrl: "/api/admin/pdf/website/upload",
+      });
+      notify("success", "Website PDF uploaded — Download is ready");
+      if (blob.url) {
+        window.open(blob.url, "_blank", "noopener,noreferrer");
+      }
+    } catch (e) {
+      notify("error", e instanceof Error ? e.message : "Upload failed");
+    } finally {
+      setPdfBusy(null);
+    }
+  };
+
   if (!data) {
     return (
       <AdminShell title="Company Information" description="Loading…">
@@ -192,8 +216,8 @@ export default function CompanyPage() {
               </code>
             </p>
             <p className="mt-2 text-xs text-slate-400">
-              CLI: <code>npm run website-pdf</code> then{" "}
-              <code>npm run website-pdf:upload</code>
+              Generate locally with <code>npm run website-pdf</code>, then upload
+              here (or <code>npm run website-pdf:upload</code>).
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -205,13 +229,27 @@ export default function CompanyPage() {
             >
               {pdfBusy === "download" ? "Downloading…" : "Download Website PDF"}
             </button>
+            <label className="admin-btn admin-btn-primary cursor-pointer">
+              {pdfBusy === "upload" ? "Uploading…" : "Upload Website PDF"}
+              <input
+                type="file"
+                accept="application/pdf,.pdf"
+                className="hidden"
+                disabled={pdfBusy !== null}
+                onChange={(e) => {
+                  const file = e.target.files?.[0] || null;
+                  e.target.value = "";
+                  void uploadWebsitePdf(file);
+                }}
+              />
+            </label>
             <button
               type="button"
-              className="admin-btn admin-btn-primary"
+              className="admin-btn admin-btn-ghost"
               disabled={pdfBusy !== null}
               onClick={() => void generateWebsitePdf()}
             >
-              {pdfBusy === "generate" ? "Generating…" : "Generate Website PDF"}
+              {pdfBusy === "generate" ? "Generating…" : "Generate (local only)"}
             </button>
           </div>
         </div>
