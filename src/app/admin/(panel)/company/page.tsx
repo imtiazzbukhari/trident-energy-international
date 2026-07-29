@@ -8,8 +8,9 @@ import { MediaField } from "@/components/admin/MediaPicker";
 import { adminFetch } from "@/components/admin/useAdminApi";
 import { useToast } from "@/components/admin/Toast";
 import {
+  WEBSITE_PDF_MISSING_MESSAGE,
   WEBSITE_PDF_NAME,
-  WEBSITE_PDF_PATH,
+  getWebsitePdfPublicUrl,
 } from "@/lib/website-pdf-constants";
 
 const fields: {
@@ -76,16 +77,38 @@ export default function CompanyPage() {
   const downloadWebsitePdf = async () => {
     setPdfBusy("download");
     try {
+      const hosted = getWebsitePdfPublicUrl();
+      if (hosted) {
+        window.open(hosted, "_blank", "noopener,noreferrer");
+        notify("success", "Website PDF download started");
+        return;
+      }
+
       const res = await fetch("/api/admin/pdf/website", {
         method: "GET",
         credentials: "include",
+        redirect: "manual",
       });
+
+      if (res.status >= 300 && res.status < 400) {
+        const loc = res.headers.get("Location");
+        if (loc) {
+          window.open(loc, "_blank", "noopener,noreferrer");
+          notify("success", "Website PDF download started");
+          return;
+        }
+      }
+
       if (res.ok) {
         downloadBlob(await res.blob(), WEBSITE_PDF_NAME);
         notify("success", "Website PDF downloaded");
         return;
       }
-      window.open(WEBSITE_PDF_PATH, "_blank");
+
+      const err = (await res.json().catch(() => null)) as {
+        error?: string;
+      } | null;
+      notify("error", err?.error || WEBSITE_PDF_MISSING_MESSAGE);
     } catch (e) {
       notify("error", e instanceof Error ? e.message : "Download failed");
     } finally {
@@ -169,7 +192,8 @@ export default function CompanyPage() {
               </code>
             </p>
             <p className="mt-2 text-xs text-slate-400">
-              CLI: <code>npm run website-pdf</code>
+              CLI: <code>npm run website-pdf</code> then{" "}
+              <code>npm run website-pdf:upload</code>
             </p>
           </div>
           <div className="flex flex-wrap gap-2">

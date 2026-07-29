@@ -114,6 +114,7 @@ export function createDefaultDatabase(): CmsDatabase {
       require2fa: false,
       autoBackupEnabled: true,
       autoBackupCron: "daily",
+      websitePdfUrl: "",
       updatedAt: ts,
     },
     social: createDefaultSocial({

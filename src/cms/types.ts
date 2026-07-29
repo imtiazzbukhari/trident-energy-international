@@ -313,6 +313,8 @@ export interface GlobalSettings {
   require2fa: boolean;
   autoBackupEnabled: boolean;
   autoBackupCron: string;
+  /** Public Blob/CDN URL for the full Website PDF clone (optional). */
+  websitePdfUrl: string;
   updatedAt: string;
 }
 

@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { jwtVerify } from "jose";
 import { ADMIN_COOKIE } from "@/cms/constants";
+import { WEBSITE_PDF_HOSTED_URL } from "@/lib/website-pdf-hosted-url";
+import { WEBSITE_PDF_NAME, WEBSITE_PDF_PATH } from "@/lib/website-pdf-constants";
 
 function secretKey() {
   const secret =
@@ -39,6 +41,23 @@ async function hasAdminSession(request: NextRequest) {
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  // Website PDF is hosted on Blob/CDN (not in Git / public/). Redirect the
+  // legacy static path so bookmarks and the Download button keep working.
+  if (
+    pathname === WEBSITE_PDF_PATH ||
+    pathname === `/downloads/${WEBSITE_PDF_NAME}`
+  ) {
+    const hosted = (
+      process.env.NEXT_PUBLIC_WEBSITE_PDF_URL ||
+      WEBSITE_PDF_HOSTED_URL ||
+      ""
+    ).trim();
+    if (hosted) {
+      return NextResponse.redirect(hosted, 302);
+    }
+  }
+
   const isAdminUi = pathname.startsWith("/admin");
   const isPrintUi = pathname.startsWith("/print");
 

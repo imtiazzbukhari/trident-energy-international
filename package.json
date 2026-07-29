@@ -20,6 +20,7 @@
     "optimize:images": "node scripts/compress-images.mjs",
     "pdf": "node scripts/generate-company-profile-pdf.mjs",
     "website-pdf": "node scripts/generate-website-pdf.mjs",
+    "website-pdf:upload": "node scripts/upload-website-pdf.mjs",
     "pdf:install-browser": "playwright install chromium"
   },
   "dependencies": {

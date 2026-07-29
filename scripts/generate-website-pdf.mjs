@@ -401,7 +401,10 @@ async function pdfFromScreenshot(page, scrollHeight) {
   const shot = await page.screenshot({
     fullPage: true,
     type: "jpeg",
-    quality: 92,
+    quality: Math.min(
+      92,
+      Math.max(40, Number(process.env.WEBSITE_PDF_JPEG_QUALITY || 70) || 70)
+    ),
     animations: "disabled",
   });
   const doc = await PDFDocument.create();
@@ -613,8 +616,11 @@ async function main() {
 
   const context = await browser.newContext({
     viewport: VIEWPORT,
-    // 2x for sharper capture; PDF page is still sized to 1920 CSS px width
-    deviceScaleFactor: 2,
+    // Override with WEBSITE_PDF_DPR (default 1 for smaller uploads; use 2 for print quality)
+    deviceScaleFactor: Math.min(
+      2,
+      Math.max(1, Number(process.env.WEBSITE_PDF_DPR || 1) || 1)
+    ),
     userAgent:
       "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36",
     reducedMotion: "reduce",

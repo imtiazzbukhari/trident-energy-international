@@ -4,9 +4,11 @@ import path from "node:path";
 import { spawn } from "node:child_process";
 import { NextResponse } from "next/server";
 import { getAdminSession } from "@/cms/auth";
+import { readDatabase } from "@/cms/store";
 import {
+  WEBSITE_PDF_MISSING_MESSAGE,
   WEBSITE_PDF_NAME,
-  WEBSITE_PDF_PATH,
+  getWebsitePdfPublicUrl,
 } from "@/lib/website-pdf-constants";
 
 export const runtime = "nodejs";
@@ -62,11 +64,27 @@ function resolveBaseUrl(request: Request) {
   return "https://trident-energy-international.vercel.app";
 }
 
-/** Download the latest website PDF clone. */
+async function resolveHostedUrl(): Promise<string> {
+  const fromConst = getWebsitePdfPublicUrl();
+  if (fromConst) return fromConst;
+  try {
+    const db = await readDatabase();
+    return String(db.settings?.websitePdfUrl || "").trim();
+  } catch {
+    return "";
+  }
+}
+
+/** Download the latest website PDF clone (hosted URL first, then local file). */
 export async function GET() {
   const session = await getAdminSession();
   if (!session) {
     return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });
+  }
+
+  const hosted = await resolveHostedUrl();
+  if (hosted) {
+    return NextResponse.redirect(hosted, 302);
   }
 
   const filePath = pdfAbsolutePath();
@@ -74,8 +92,7 @@ export async function GET() {
     return NextResponse.json(
       {
         ok: false,
-        error: `PDF not found. Run npm run website-pdf or use Generate Website PDF.`,
-        path: WEBSITE_PDF_PATH,
+        error: WEBSITE_PDF_MISSING_MESSAGE,
       },
       { status: 404 }
     );
@@ -94,7 +111,7 @@ export async function GET() {
 
 /**
  * Regenerate an exact visual clone of the live website as PDF.
- * Prefer local/CI (`npm run website-pdf`). On Vercel this may time out for large sites.
+ * Prefer local generate + upload. On Vercel generation is disabled.
  */
 export async function POST(request: Request) {
   const session = await getAdminSession();
@@ -107,7 +124,7 @@ export async function POST(request: Request) {
       {
         ok: false,
         error:
-          "Full website PDF generation is too large for Vercel serverless. Run `npm run website-pdf` locally (or in CI), commit the file, then Download.",
+          "Full website PDF generation is too large for Vercel serverless. Run `npm run website-pdf` locally, then `npm run website-pdf:upload`.",
       },
       { status: 503 }
     );

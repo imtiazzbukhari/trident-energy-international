@@ -125,6 +125,9 @@ export function migrateDatabase(raw: unknown): CmsDatabase {
   ] as const;
 
   const settings = { ...base.settings, ...(input.settings || {}) };
+  settings.websitePdfUrl = String(
+    (settings as { websitePdfUrl?: string }).websitePdfUrl || ""
+  );
   const contactBase = createDefaultContact();
   const companyBase = createDefaultCompany();
   const integrationsIn = (input.integrations || {}) as Record<string, unknown>;
