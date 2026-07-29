@@ -114,8 +114,10 @@ export default async function RootLayout({
   const locale = await getLocale();
   const headerList = await headers();
   const isAdmin = headerList.get("x-trident-admin") === "1";
+  const isPrint = headerList.get("x-trident-print") === "1";
+  const bareShell = isAdmin || isPrint;
 
-  const shell = isAdmin ? null : await getPublicShell();
+  const shell = bareShell ? null : await getPublicShell();
   const footer = shell?.footer ?? null;
   const social = shell?.social ?? null;
   const seo = shell?.seo ?? null;
@@ -144,10 +146,10 @@ export default async function RootLayout({
       data-locale={locale}
     >
       <head>
-        {!isAdmin && integrations ? (
+        {!bareShell && integrations ? (
           <TrackingHead integrations={integrations} />
         ) : null}
-        {!isAdmin && company?.favicon ? (
+        {!bareShell && company?.favicon ? (
           <link rel="icon" href={company.favicon} />
         ) : null}
       </head>
@@ -155,11 +157,11 @@ export default async function RootLayout({
         className={`antialiased ${locale === "zh" ? "font-zh" : ""}`}
         suppressHydrationWarning
       >
-        {!isAdmin && integrations ? (
+        {!bareShell && integrations ? (
           <TrackingBody integrations={integrations} />
         ) : null}
         <LocaleProvider initialLocale={locale}>
-          {isAdmin ? (
+          {bareShell ? (
             children
           ) : (
             <>

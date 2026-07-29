@@ -17,7 +17,9 @@
     "db:seed": "node prisma/seed.mjs",
     "db:studio": "prisma studio",
     "cms:seed": "node scripts/seed-cms.mjs",
-    "optimize:images": "node scripts/compress-images.mjs"
+    "optimize:images": "node scripts/compress-images.mjs",
+    "pdf": "node scripts/generate-company-profile-pdf.mjs",
+    "pdf:install-browser": "playwright install chromium"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
@@ -47,6 +49,8 @@
     "next": "15.5.20",
     "nodemailer": "^9.0.3",
     "otpauth": "^9.5.1",
+    "pdf-lib": "^1.17.1",
+    "playwright": "^1.62.0",
     "qrcode": "^1.5.4",
     "react": "19.1.0",
     "react-dom": "19.1.0",

@@ -40,6 +40,7 @@ async function hasAdminSession(request: NextRequest) {
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const isAdminUi = pathname.startsWith("/admin");
+  const isPrintUi = pathname.startsWith("/print");
 
   if (
     isAdminUi &&
@@ -101,6 +102,9 @@ export async function middleware(request: NextRequest) {
   if (isAdminUi) {
     requestHeaders.set("x-trident-admin", "1");
   }
+  if (isPrintUi) {
+    requestHeaders.set("x-trident-print", "1");
+  }
 
   const response = NextResponse.next({
     request: { headers: requestHeaders },
@@ -110,5 +114,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin", "/admin/:path*", "/api/:path*"],
+  matcher: ["/admin", "/admin/:path*", "/api/:path*", "/print", "/print/:path*"],
 };

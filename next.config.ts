@@ -18,9 +18,9 @@ const securityHeaders = [
     value: [
       "default-src 'self'",
       "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://www.clarity.ms https://connect.facebook.net https://snap.licdn.com https://www.google.com https://www.gstatic.com",
-      "style-src 'self' 'unsafe-inline'",
+      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "img-src 'self' data: blob: https:",
-      "font-src 'self' data:",
+      "font-src 'self' data: https://fonts.gstatic.com",
       "media-src 'self' blob: https://*.public.blob.vercel-storage.com https://*.blob.vercel-storage.com",
       "connect-src 'self' https: https://www.google-analytics.com https://www.googletagmanager.com https://www.clarity.ms https://www.google.com",
       "frame-src 'self' https://www.googletagmanager.com https://www.google.com https://maps.google.com https://www.google.com/maps",
@@ -55,7 +55,7 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ["lucide-react", "framer-motion"],
   },
-  serverExternalPackages: ["sharp", "@prisma/client", "prisma"],
+  serverExternalPackages: ["sharp", "@prisma/client", "prisma", "playwright", "pdf-lib"],
   poweredByHeader: false,
   compress: true,
   async headers() {
