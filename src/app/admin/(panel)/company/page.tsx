@@ -151,6 +151,14 @@ export default function CompanyPage() {
         contentType: "application/pdf",
         handleUploadUrl: "/api/admin/pdf/website/upload",
       });
+      if (blob.url) {
+        await fetch("/api/admin/pdf/website/register", {
+          method: "POST",
+          credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url: blob.url }),
+        });
+      }
       notify("success", "Website PDF uploaded — Download is ready");
       if (blob.url) {
         window.open(blob.url, "_blank", "noopener,noreferrer");
