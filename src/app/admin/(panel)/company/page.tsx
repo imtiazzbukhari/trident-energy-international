@@ -8,9 +8,9 @@ import { MediaField } from "@/components/admin/MediaPicker";
 import { adminFetch } from "@/components/admin/useAdminApi";
 import { useToast } from "@/components/admin/Toast";
 import {
-  COMPANY_PROFILE_PDF_NAME,
-  COMPANY_PROFILE_PDF_PATH,
-} from "@/lib/company-profile-constants";
+  WEBSITE_PDF_NAME,
+  WEBSITE_PDF_PATH,
+} from "@/lib/website-pdf-constants";
 
 const fields: {
   key: keyof CompanyProfile;
@@ -53,7 +53,7 @@ const fields: {
 export default function CompanyPage() {
   const [data, setData] = useState<CompanyProfile | null>(null);
   const [saving, setSaving] = useState(false);
-  const [pdfBusy, setPdfBusy] = useState<"download" | "regen" | null>(null);
+  const [pdfBusy, setPdfBusy] = useState<"download" | "generate" | null>(null);
   const { notify } = useToast();
 
   useEffect(() => {
@@ -73,20 +73,19 @@ export default function CompanyPage() {
     URL.revokeObjectURL(url);
   };
 
-  const downloadExisting = async () => {
+  const downloadWebsitePdf = async () => {
     setPdfBusy("download");
     try {
-      const res = await fetch("/api/admin/pdf/company-profile", {
+      const res = await fetch("/api/admin/pdf/website", {
         method: "GET",
         credentials: "include",
       });
       if (res.ok) {
-        downloadBlob(await res.blob(), COMPANY_PROFILE_PDF_NAME);
-        notify("success", "Company profile PDF downloaded");
+        downloadBlob(await res.blob(), WEBSITE_PDF_NAME);
+        notify("success", "Website PDF downloaded");
         return;
       }
-      // Fallback to static public file
-      window.open(COMPANY_PROFILE_PDF_PATH, "_blank");
+      window.open(WEBSITE_PDF_PATH, "_blank");
     } catch (e) {
       notify("error", e instanceof Error ? e.message : "Download failed");
     } finally {
@@ -94,10 +93,10 @@ export default function CompanyPage() {
     }
   };
 
-  const regeneratePdf = async () => {
-    setPdfBusy("regen");
+  const generateWebsitePdf = async () => {
+    setPdfBusy("generate");
     try {
-      const res = await fetch("/api/admin/pdf/company-profile", {
+      const res = await fetch("/api/admin/pdf/website", {
         method: "POST",
         credentials: "include",
       });
@@ -105,15 +104,12 @@ export default function CompanyPage() {
         const err = (await res.json().catch(() => null)) as {
           error?: string;
         } | null;
-        throw new Error(err?.error || `Regenerate failed (${res.status})`);
+        throw new Error(err?.error || `Generate failed (${res.status})`);
       }
-      downloadBlob(await res.blob(), COMPANY_PROFILE_PDF_NAME);
-      notify(
-        "success",
-        "Company profile PDF regenerated from live website content"
-      );
+      downloadBlob(await res.blob(), WEBSITE_PDF_NAME);
+      notify("success", "Website PDF generated (exact Chrome desktop clone)");
     } catch (e) {
-      notify("error", e instanceof Error ? e.message : "Regenerate failed");
+      notify("error", e instanceof Error ? e.message : "Generate failed");
     } finally {
       setPdfBusy(null);
     }
@@ -160,28 +156,20 @@ export default function CompanyPage() {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="max-w-xl">
             <p className="text-[0.65rem] font-bold tracking-[0.14em] text-slate-400 uppercase">
-              Company profile PDF
+              Website PDF
             </p>
             <h2 className="mt-1 text-base font-semibold text-slate-900">
-              Trident Energy International Company Profile
+              Exact website clone (Chrome desktop)
             </h2>
             <p className="mt-1 text-sm leading-relaxed text-slate-500">
-              Generate a premium A4 brochure from live site content (about,
-              offerings, partners, contact). File:{" "}
+              Crawls every public page and prints a visual clone at 1920px — same
+              layout, fonts, colors, and sections as the live site. File:{" "}
               <code className="rounded bg-slate-100 px-1.5 py-0.5 text-[0.75rem]">
-                {COMPANY_PROFILE_PDF_NAME}
+                {WEBSITE_PDF_NAME}
               </code>
             </p>
             <p className="mt-2 text-xs text-slate-400">
-              CLI: <code>npm run pdf</code> · Preview:{" "}
-              <a
-                href="/print/company-profile"
-                target="_blank"
-                rel="noreferrer"
-                className="text-sky-600 underline"
-              >
-                /print/company-profile
-              </a>
+              CLI: <code>npm run website-pdf</code>
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -189,17 +177,17 @@ export default function CompanyPage() {
               type="button"
               className="admin-btn admin-btn-ghost"
               disabled={pdfBusy !== null}
-              onClick={() => void downloadExisting()}
+              onClick={() => void downloadWebsitePdf()}
             >
-              {pdfBusy === "download" ? "Downloading…" : "Download PDF"}
+              {pdfBusy === "download" ? "Downloading…" : "Download Website PDF"}
             </button>
             <button
               type="button"
               className="admin-btn admin-btn-primary"
               disabled={pdfBusy !== null}
-              onClick={() => void regeneratePdf()}
+              onClick={() => void generateWebsitePdf()}
             >
-              {pdfBusy === "regen" ? "Generating…" : "Regenerate PDF"}
+              {pdfBusy === "generate" ? "Generating…" : "Generate Website PDF"}
             </button>
           </div>
         </div>
