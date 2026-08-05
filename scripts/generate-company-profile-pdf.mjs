@@ -4,7 +4,7 @@
  * Usage:
  *   npm run pdf
  *   PDF_BASE_URL=http://127.0.0.1:3000 npm run pdf
- *   PDF_BASE_URL=https://trident-energy-international.vercel.app npm run pdf
+ *   PDF_BASE_URL=$NEXT_PUBLIC_SITE_URL npm run pdf
  */
 
 import { createServer } from "node:http";

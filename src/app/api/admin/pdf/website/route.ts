@@ -10,6 +10,7 @@ import {
   WEBSITE_PDF_NAME,
   getWebsitePdfPublicUrl,
 } from "@/lib/website-pdf-constants";
+import { siteConfig } from "@/lib/site";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -61,7 +62,7 @@ function resolveBaseUrl(request: Request) {
     request.headers.get("x-forwarded-host") || request.headers.get("host");
   const proto = request.headers.get("x-forwarded-proto") || "http";
   if (host) return `${proto}://${host}`;
-  return "https://trident-energy-international.vercel.app";
+  return siteConfig.url.replace(/\/$/, "");
 }
 
 async function resolveHostedUrl(): Promise<string> {

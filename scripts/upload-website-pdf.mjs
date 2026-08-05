@@ -10,7 +10,7 @@
  *
  * Usage:
  *   npm run website-pdf:upload
- *   WEBSITE_PDF_UPLOAD_BASE=https://trident-energy-international.vercel.app \
+ *   WEBSITE_PDF_UPLOAD_BASE=$NEXT_PUBLIC_SITE_URL \
  *     ADMIN_USERNAME=... ADMIN_PASSWORD=... npm run website-pdf:upload
  */
 
@@ -80,7 +80,7 @@ async function uploadViaProduction(buffer) {
   const base = (
     process.env.WEBSITE_PDF_UPLOAD_BASE ||
     process.env.NEXT_PUBLIC_SITE_URL ||
-    "https://trident-energy-international.vercel.app"
+    "http://127.0.0.1:3000"
   ).replace(/\/$/, "");
   const username = process.env.ADMIN_USERNAME || "";
   const password = process.env.ADMIN_PASSWORD || "";

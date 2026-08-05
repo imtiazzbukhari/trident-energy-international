@@ -17,7 +17,7 @@
  *
  * Usage:
  *   npm run website-pdf
- *   WEBSITE_PDF_BASE_URL=https://trident-energy-international.vercel.app npm run website-pdf
+ *   WEBSITE_PDF_BASE_URL=$NEXT_PUBLIC_SITE_URL npm run website-pdf
  *   WEBSITE_PDF_BASE_URL=http://127.0.0.1:3000 npm run website-pdf
  */
 
@@ -36,7 +36,8 @@ const root = path.resolve(__dirname, "..");
 const outDir = path.join(root, "public", "downloads");
 const outFile = path.join(outDir, "Trident-Energy-International-Website.pdf");
 
-const DEFAULT_BASE = "https://trident-energy-international.vercel.app";
+const DEFAULT_BASE =
+  process.env.NEXT_PUBLIC_SITE_URL || "http://127.0.0.1:3000";
 const VIEWPORT = { width: 1920, height: 1080 };
 /** Chromium practical ceiling for a single PDF page height (CSS px). */
 const MAX_PDF_PAGE_HEIGHT_PX = 20000;
