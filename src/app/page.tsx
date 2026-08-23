@@ -7,6 +7,8 @@ import { TrustedBy } from "@/components/sections/TrustedBy";
 import { GetInTouch } from "@/components/sections/GetInTouch";
 import { homeMetadata } from "@/lib/seo";
 import { getHomePayload } from "@/cms/public";
+import { WebPageJsonLd } from "@/components/seo/JsonLd";
+import { siteConfig } from "@/lib/site";
 
 export const metadata = homeMetadata();
 
@@ -38,6 +40,12 @@ export default async function HomePage() {
 
   return (
     <>
+      <WebPageJsonLd
+        path="/"
+        title={`${siteConfig.name} | Critical Power Infrastructure`}
+        description={siteConfig.description}
+        image={siteConfig.ogImage}
+      />
       {sections.map((s) => (
         <Fragment key={s.key}>{map[s.key] ?? null}</Fragment>
       ))}

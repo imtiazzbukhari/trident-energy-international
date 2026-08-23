@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { useLocale } from "@/i18n/LocaleProvider";
 import type { HeroContent } from "@/cms/types";
+import { optimizedLocalSrc } from "@/lib/media";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -25,16 +26,18 @@ export function Hero({ cms }: { cms?: HeroContent | null }) {
   const cta = useCms ? cms!.ctaLabel : t.hero.cta;
   const ctaHref = cms?.ctaHref || "/solutions";
   const videoUrl = cms?.videoUrl || "/videos/hero.mp4";
-  const poster =
+  const poster = optimizedLocalSrc(
     cms?.posterImage && cms.posterImage !== "/images/hero-datacenter.png"
       ? cms.posterImage
-      : "/images/hero-datacenter-poster.jpg";
+      : "/images/hero-datacenter-poster.jpg"
+  );
 
   useEffect(() => {
     if (reduceMotion) return;
     const enable = () => setVideoReady(true);
     let idleId: number | undefined;
-    const timeoutId = window.setTimeout(enable, 1200);
+    const mobile = window.matchMedia("(max-width: 767px)").matches;
+    const timeoutId = window.setTimeout(enable, mobile ? 2200 : 1600);
 
     if (typeof window.requestIdleCallback === "function") {
       idleId = window.requestIdleCallback(enable, { timeout: 1800 });
@@ -66,7 +69,7 @@ export function Hero({ cms }: { cms?: HeroContent | null }) {
 
   return (
     <section className="relative mt-16 overflow-hidden bg-dark lg:mt-[4.25rem]">
-      <div className="relative flex h-[min(72svh,42rem)] min-h-[30rem] items-end sm:h-[min(76svh,46rem)]">
+      <div className="hero-media relative flex h-[min(72svh,42rem)] min-h-[30rem] items-end overflow-hidden sm:h-[min(76svh,46rem)]">
         <motion.div
           className="absolute inset-0"
           initial={reduceMotion ? false : { scale: 1.06 }}
@@ -78,24 +81,23 @@ export function Hero({ cms }: { cms?: HeroContent | null }) {
             alt=""
             fill
             priority
+            fetchPriority="high"
             quality={75}
-            sizes="100vw"
+            sizes="(max-width: 768px) 100vw, 100vw"
             className="scale-[1.02] object-cover object-center"
           />
-          {videoReady ? (
-            <video
-              ref={videoRef}
-              className="absolute inset-0 h-full w-full scale-[1.02] object-cover object-center"
-              src={videoUrl}
-              poster={poster}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="none"
-              aria-hidden
-            />
-          ) : null}
+          <video
+            ref={videoRef}
+            className="absolute inset-0 h-full w-full scale-[1.02] object-cover object-center"
+            src={videoReady ? videoUrl : undefined}
+            muted
+            loop
+            playsInline
+            preload="none"
+            width={1920}
+            height={1080}
+            aria-hidden
+          />
         </motion.div>
         <div className="hero-overlay absolute inset-0" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_70%,rgba(0,150,255,0.12),transparent_50%)]" />
@@ -121,8 +123,14 @@ export function Hero({ cms }: { cms?: HeroContent | null }) {
           </motion.p>
 
           <motion.div className="mt-9" {...reveal(0.42)}>
-            <Button href={ctaHref} variant="accent" size="lg" arrow>
+            <Button
+              href={ctaHref}
+              variant="accent"
+              size="lg"
+              arrow
+            >
               {cta}
+              <span className="sr-only"> about Trident Energy solutions</span>
             </Button>
           </motion.div>
         </Container>

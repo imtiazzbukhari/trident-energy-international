@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { InteriorPage } from "@/components/layout/InteriorPage";
 import { ContactForm } from "@/components/forms/ContactForm";
-import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { getManagedPage } from "@/cms/get-managed-page";
 import { getLocale } from "@/i18n/get-locale";
 import { getMessages } from "@/i18n/messages";
@@ -23,12 +22,6 @@ export default async function Page() {
 
   return (
     <>
-      <BreadcrumbJsonLd
-        items={[
-          { name: "Home", path: "/" },
-          { name: page.title, path: "/contact" },
-        ]}
-      />
       <InteriorPage
         {...content}
         labels={{

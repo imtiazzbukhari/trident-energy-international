@@ -294,6 +294,7 @@ function WhatWeDoPanel({ onNavigate }: { onNavigate: () => void }) {
             key={item.href}
             href={item.href}
             onClick={onNavigate}
+            aria-label={`Learn more about ${item.title}`}
             className="group relative flex aspect-[4/5] flex-col justify-end overflow-hidden bg-[#f0f0f0] sm:aspect-[3/4]"
           >
             <Image

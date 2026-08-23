@@ -6,6 +6,7 @@ import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { contactCards } from "@/data/sitemap";
 import { useLocale } from "@/i18n/LocaleProvider";
+import { optimizedLocalSrc } from "@/lib/media";
 
 export function GetInTouch() {
   const { t } = useLocale();
@@ -49,7 +50,7 @@ export function GetInTouch() {
             >
               <div className="media-frame relative aspect-[16/10] !rounded-none !shadow-none">
                 <Image
-                  src={card.image}
+                  src={optimizedLocalSrc(card.image)}
                   alt={card.title}
                   fill
                   quality={75}

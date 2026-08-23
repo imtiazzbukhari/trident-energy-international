@@ -94,7 +94,7 @@ export function createDefaultDatabase(): CmsDatabase {
     },
     settings: {
       siteName: "Trident Energy International",
-      siteUrl: "https://tridentenergy.com",
+      siteUrl: "https://tridentenergyinternational.com",
       logoUrl: "/brand/logo.png",
       faviconUrl: "/icon.png",
       primaryLocale: "en",

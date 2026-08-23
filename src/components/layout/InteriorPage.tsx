@@ -8,7 +8,13 @@ import {
   InteriorFaq,
   type InteriorFaqItem,
 } from "@/components/layout/InteriorFaq";
-import { CustomSchemaJsonLd, FaqJsonLd } from "@/components/seo/JsonLd";
+import {
+  BreadcrumbJsonLd,
+  CustomSchemaJsonLd,
+  WebPageJsonLd,
+} from "@/components/seo/JsonLd";
+import { buildBreadcrumbItems } from "@/lib/breadcrumbs";
+import { optimizedLocalSrc } from "@/lib/media";
 
 export interface InteriorCard {
   title: string;
@@ -71,6 +77,8 @@ export interface InteriorPageProps {
   labels?: InteriorLabels;
   /** Optional CMS JSON-LD — rendered as a script tag only (no visual change). */
   schemaJson?: string;
+  /** Route path for hidden BreadcrumbList / WebPage JSON-LD only. */
+  path?: string;
 }
 
 export type { InteriorFaqItem };
@@ -103,6 +111,7 @@ export function InteriorPage({
   ctaHref = "/contact",
   labels,
   schemaJson,
+  path,
 }: InteriorPageProps) {
   const learnMore = labels?.learnMore ?? "Learn more";
   const getServiceSupport = labels?.getServiceSupport ?? "Get service support";
@@ -113,19 +122,22 @@ export function InteriorPage({
   return (
     <>
       <CustomSchemaJsonLd json={schemaJson} />
-      {faqs.length > 0 ? (
-        <FaqJsonLd
-          items={faqs.map((f) => ({
-            question: f.question,
-            answer: f.answer,
-          }))}
-        />
+      {path ? (
+        <>
+          <WebPageJsonLd
+            path={path}
+            title={title}
+            description={description}
+            image={image}
+          />
+          <BreadcrumbJsonLd items={buildBreadcrumbItems(path, title)} />
+        </>
       ) : null}
       {/* Hero - ABB-style full-bleed */}
       <section className="relative isolate mt-16 overflow-hidden bg-dark lg:mt-[4.25rem]">
         <div className="relative flex h-[min(70svh,40rem)] min-h-[28rem] items-end sm:h-[min(74svh,44rem)]">
           <Image
-            src={image}
+            src={optimizedLocalSrc(image)}
             alt={title}
             fill
             priority
@@ -183,7 +195,7 @@ export function InteriorPage({
                   <>
                     <div className="media-frame relative aspect-[4/3] !rounded-b-none !shadow-none">
                       <Image
-                        src={item.image}
+                        src={optimizedLocalSrc(item.image)}
                         alt=""
                         fill
                         quality={75}
@@ -234,7 +246,7 @@ export function InteriorPage({
       {feature && (
         <section className="relative isolate min-h-[30rem] overflow-hidden sm:min-h-[36rem]">
           <Image
-            src={feature.image}
+            src={optimizedLocalSrc(feature.image)}
             alt=""
             fill
             quality={75}
@@ -288,7 +300,7 @@ export function InteriorPage({
                   <>
                     <div className="media-frame relative aspect-[5/4] !rounded-b-none !shadow-none">
                       <Image
-                        src={item.image}
+                        src={optimizedLocalSrc(item.image)}
                         alt=""
                         fill
                         quality={75}
@@ -359,30 +371,11 @@ export function InteriorPage({
       )}
 
       {faqs.length > 0 ? (
-        <>
-          <InteriorFaq
-            title={faqsTitle}
-            intro={faqsIntro}
-            items={faqs}
-          />
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify({
-                "@context": "https://schema.org",
-                "@type": "FAQPage",
-                mainEntity: faqs.map((item) => ({
-                  "@type": "Question",
-                  name: item.question,
-                  acceptedAnswer: {
-                    "@type": "Answer",
-                    text: item.answer,
-                  },
-                })),
-              }),
-            }}
-          />
-        </>
+        <InteriorFaq
+          title={faqsTitle}
+          intro={faqsIntro}
+          items={faqs}
+        />
       ) : null}
 
       {/* Expert CTA - dark band with 3 buttons */}
@@ -425,7 +418,7 @@ export function InteriorPage({
                   <article className="group card-lift flex h-full flex-col overflow-hidden rounded-[var(--radius)] bg-white shadow-[0_1px_2px_rgba(0,20,52,0.04)]">
                     <div className="media-frame relative aspect-[16/10] !rounded-none !shadow-none">
                       <Image
-                        src={item.image}
+                        src={optimizedLocalSrc(item.image)}
                         alt=""
                         fill
                         quality={75}
@@ -440,9 +433,11 @@ export function InteriorPage({
                       <div className="mt-auto pt-6">
                         <Link
                           href={item.href}
+                          aria-label={`${item.linkLabel ?? learnMore} about ${item.title}`}
                           className="inline-flex items-center gap-2 rounded-full border border-primary/20 px-5 py-2.5 text-[0.875rem] font-semibold text-primary shadow-[0_1px_2px_rgba(0,20,52,0.04)] transition-[border-color,color,transform,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:translate-x-1 hover:border-secondary hover:text-secondary hover:shadow-[0_4px_12px_rgba(0,150,255,0.12)]"
                         >
                           {item.linkLabel ?? learnMore}
+                          <span className="sr-only"> about {item.title}</span>
                           <ArrowRight className="size-3.5" />
                         </Link>
                       </div>

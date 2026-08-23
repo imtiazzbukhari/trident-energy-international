@@ -59,7 +59,7 @@ export function Footer({
     .filter((s) => s.href && s.href !== "#");
 
   return (
-    <footer className="bg-dark text-white" data-footer-reveal>
+    <footer className="bg-dark text-white">
       <Container className="pt-[clamp(3.5rem,6vw,5rem)] pb-10">
         <div className="mb-14 flex justify-end border-b border-white/[0.1] pb-12">
           <div className="flex items-center gap-3">

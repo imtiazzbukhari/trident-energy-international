@@ -1,7 +1,7 @@
 export default function Loading() {
   return (
     <div
-      className="mt-16 flex min-h-[50svh] items-center justify-center lg:mt-[4.25rem]"
+      className="mt-16 flex min-h-[calc(100svh-4rem)] items-center justify-center lg:mt-[4.25rem] lg:min-h-[calc(100svh-4.25rem)]"
       aria-busy="true"
       aria-label="Loading"
     >

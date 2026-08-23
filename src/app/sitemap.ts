@@ -26,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [
+  const entries = [
     ...STATIC.map((s) => ({
       url: absoluteUrl(s.path),
       lastModified: now,
@@ -36,4 +36,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...pageEntries,
     ...partnerEntries,
   ];
+
+  const seen = new Set<string>();
+  return entries.filter((entry) => {
+    if (seen.has(entry.url) || entry.url.includes("vercel.app")) return false;
+    seen.add(entry.url);
+    return true;
+  });
 }

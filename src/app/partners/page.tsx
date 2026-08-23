@@ -5,18 +5,36 @@ import { ArrowRight } from "lucide-react";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { Container } from "@/components/ui/Container";
 import { industryPartners } from "@/data/partners";
-import { absoluteUrl } from "@/lib/seo";
+import { buildPageMetadata } from "@/lib/seo";
+import {
+  BreadcrumbJsonLd,
+  WebPageJsonLd,
+} from "@/components/seo/JsonLd";
+import { buildBreadcrumbItems } from "@/lib/breadcrumbs";
 
-export const metadata: Metadata = {
-  title: "Partners | Trusted Industry Leaders",
-  description:
-    "Explore Trident Energy partnerships with industry leaders across government, utilities, telecom, and municipal infrastructure - including deals, investments, and focus areas.",
-  alternates: { canonical: absoluteUrl("/partners") },
-};
+export const metadata: Metadata = buildPageMetadata(
+  {
+    metaTitle: "Partners | Trusted Industry Leaders",
+    metaDescription:
+      "Explore Trident Energy partnerships with industry leaders across government, utilities, telecom, and municipal infrastructure - including deals, investments, and focus areas.",
+    title: "Trusted by industry leaders",
+    image: "/images/contact-handshake.png",
+  },
+  "/partners"
+);
 
 export default function PartnersPage() {
   return (
     <>
+      <WebPageJsonLd
+        path="/partners"
+        title="Trusted by industry leaders"
+        description="Explore Trident Energy partnerships with industry leaders across government, utilities, telecom, and municipal infrastructure - including deals, investments, and focus areas."
+        image="/images/contact-handshake.png"
+      />
+      <BreadcrumbJsonLd
+        items={buildBreadcrumbItems("/partners", "Partners")}
+      />
       <section className="relative isolate mt-16 overflow-hidden bg-dark lg:mt-[4.25rem]">
         <div className="relative flex h-[min(58svh,32rem)] min-h-[22rem] items-end">
           <Image

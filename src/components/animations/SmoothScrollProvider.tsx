@@ -38,10 +38,13 @@ export function SmoothScrollProvider({
               duration: 0.9,
               delay,
               ease: "power2.out",
+              immediateRender: false,
+              force3D: true,
               scrollTrigger: {
                 trigger: section,
                 start: "top 90%",
                 toggleActions: "play none none none",
+                invalidateOnRefresh: false,
               },
             }
           );
@@ -58,33 +61,17 @@ export function SmoothScrollProvider({
               duration: 0.75,
               delay: Math.min(i * 0.05, 0.25),
               ease: "power2.out",
+              immediateRender: false,
+              force3D: true,
               scrollTrigger: {
                 trigger: card,
                 start: "top 92%",
                 toggleActions: "play none none none",
+                invalidateOnRefresh: false,
               },
             }
           );
         });
-
-        const footer = document.querySelector<HTMLElement>("[data-footer-reveal]");
-        if (footer) {
-          gsap.fromTo(
-            footer,
-            { opacity: 0.92, y: 18 },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.85,
-              ease: "power2.out",
-              scrollTrigger: {
-                trigger: footer,
-                start: "top 95%",
-                toggleActions: "play none none none",
-              },
-            }
-          );
-        }
       });
     })();
 

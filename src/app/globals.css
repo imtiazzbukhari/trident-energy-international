@@ -388,6 +388,15 @@ video {
   object-fit: cover;
 }
 
+.hero-media video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -407,8 +416,7 @@ video {
   }
 
   [data-reveal],
-  [data-reveal-card],
-  [data-footer-reveal] {
+  [data-reveal-card] {
     opacity: 1 !important;
     transform: none !important;
   }

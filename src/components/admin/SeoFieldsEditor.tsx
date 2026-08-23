@@ -148,7 +148,7 @@ export function SeoFieldsEditor({
           {value.metaTitle || "Page title"}
         </p>
         <p className="truncate text-sm text-[#006621]">
-          {value.canonicalUrl || "https://tridentenergy.com/page"}
+          {value.canonicalUrl || "https://tridentenergyinternational.com/page"}
         </p>
         <p className="mt-1 text-sm leading-snug text-[#545454]">
           {value.metaDescription || "Meta description will appear here."}

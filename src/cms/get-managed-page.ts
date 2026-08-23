@@ -9,6 +9,10 @@ const COLLECTION_ROOTS = [
   "industries",
 ] as const;
 
+function withPath(page: PageDefinition, key: PageKey): PageDefinition {
+  return { ...page, path: `/${key}` };
+}
+
 /** Merge Admin CMS fields onto static page definitions. */
 export async function getManagedPage(
   key: PageKey,
@@ -18,15 +22,22 @@ export async function getManagedPage(
   const db = await readDatabase();
 
   if (key === "about") {
-    return {
-      ...base,
-      eyebrow: db.about.eyebrow || base.eyebrow,
-      title: db.about.title || base.title,
-      description: db.about.description || base.description,
-      image: db.about.image || base.image,
-      metaTitle: db.about.metaTitle || base.metaTitle,
-      metaDescription: db.about.metaDescription || base.metaDescription,
-    };
+    return withPath(
+      {
+        ...base,
+        eyebrow: db.about.eyebrow || base.eyebrow,
+        title: db.about.title || base.title,
+        description: db.about.description || base.description,
+        image: db.about.image || base.image,
+        metaTitle: db.about.metaTitle || base.metaTitle,
+        metaDescription: db.about.metaDescription || base.metaDescription,
+        schemaJson: db.about.schemaJson || base.schemaJson,
+        canonicalUrl: db.about.canonicalUrl || base.canonicalUrl,
+        keywords: db.about.keywords || base.keywords,
+        robotsIndex: db.about.robotsIndex,
+      },
+      key
+    );
   }
 
   if (key === "contact") {
@@ -51,12 +62,15 @@ export async function getManagedPage(
       .filter(Boolean)
       .join(" · ");
 
-    return {
-      ...base,
-      description: extras
-        ? `${base.description} ${extras}`
-        : base.description,
-    };
+    return withPath(
+      {
+        ...base,
+        description: extras
+          ? `${base.description} ${extras}`
+          : base.description,
+      },
+      key
+    );
   }
 
   const [root, slug] = key.split("/") as [string, string | undefined];
@@ -67,17 +81,24 @@ export async function getManagedPage(
     const list = db[root as (typeof COLLECTION_ROOTS)[number]];
     const item = list.find((entry) => entry.slug === slug);
     if (item) {
-      return {
-        ...base,
-        title: item.title,
-        description: item.description,
-        image: item.image || base.image,
-        eyebrow: item.eyebrow || item.title,
-        metaTitle: item.metaTitle || item.title,
-        metaDescription: item.metaDescription || item.description,
-      };
+      return withPath(
+        {
+          ...base,
+          title: item.title,
+          description: item.description,
+          image: item.image || base.image,
+          eyebrow: item.eyebrow || item.title,
+          metaTitle: item.metaTitle || item.title,
+          metaDescription: item.metaDescription || item.description,
+          schemaJson: item.schemaJson || base.schemaJson,
+          canonicalUrl: item.canonicalUrl || base.canonicalUrl,
+          keywords: item.keywords || base.keywords,
+          robotsIndex: item.robotsIndex,
+        },
+        key
+      );
     }
   }
 
-  return base;
+  return withPath(base, key);
 }

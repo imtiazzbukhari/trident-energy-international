@@ -12,8 +12,8 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
         userAgent: "*",
         allow: allowIndex ? "/" : undefined,
         disallow: allowIndex
-          ? ["/api/", "/admin/", "/offline"]
-          : ["/", "/api/", "/admin/"],
+          ? ["/api/", "/admin/", "/offline", "/print/"]
+          : ["/", "/api/", "/admin/", "/print/"],
       },
     ],
     sitemap: absoluteUrl("/sitemap.xml"),

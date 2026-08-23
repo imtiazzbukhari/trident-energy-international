@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import { Inter, Noto_Sans_SC, Space_Grotesk } from "next/font/google";
 import { Header } from "@/components/layout/Header";
@@ -15,6 +15,7 @@ import { getPublicShell } from "@/cms/public";
 import { footerSocialUrls } from "@/cms/enterprise";
 import { siteConfig } from "@/lib/site";
 import { absoluteUrl } from "@/lib/seo";
+import { isPlaceholderSocialUrl } from "@/lib/media";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -23,6 +24,7 @@ const spaceGrotesk = Space_Grotesk({
   weight: ["500", "600", "700"],
   display: "swap",
   preload: true,
+  adjustFontFallback: true,
 });
 
 const inter = Inter({
@@ -31,6 +33,7 @@ const inter = Inter({
   weight: ["400", "500", "600", "700"],
   display: "swap",
   preload: true,
+  adjustFontFallback: true,
 });
 
 const notoSansSc = Noto_Sans_SC({
@@ -62,9 +65,6 @@ export const metadata: Metadata = {
   creator: siteConfig.name,
   publisher: siteConfig.name,
   applicationName: siteConfig.name,
-  alternates: {
-    canonical: absoluteUrl("/"),
-  },
   openGraph: {
     title: siteConfig.name,
     description:
@@ -106,6 +106,11 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
+
 export default async function RootLayout({
   children,
 }: Readonly<{
@@ -131,7 +136,7 @@ export default async function RootLayout({
   const brandName = company?.companyName || seo?.siteTitle || siteConfig.name;
   const sameAs =
     social?.platforms
-      ?.filter((p) => p.enabled && p.url)
+      ?.filter((p) => p.enabled && p.url && !isPlaceholderSocialUrl(p.url))
       .map((p) => p.url) || [];
 
   const fontClass =

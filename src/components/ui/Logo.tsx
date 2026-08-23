@@ -31,7 +31,7 @@ export function Logo({
       <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 1024 409"
-        className="h-[38px] w-auto sm:h-[44px] lg:h-[48px]"
+        className="h-[38px] w-[95px] sm:h-[44px] sm:w-[110px] lg:h-[48px] lg:w-[120px]"
         role="img"
         aria-labelledby="trident-logo-title"
       >

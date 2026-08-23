@@ -9,6 +9,7 @@ import { Container } from "@/components/ui/Container";
 import { cn } from "@/lib/cn";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { localizeValue } from "@/i18n/localize";
+import { optimizedLocalSrc } from "@/lib/media";
 
 const offerings = [
   {
@@ -131,13 +132,12 @@ export function TechLeader() {
                 className="absolute inset-0"
               >
                 <Image
-                  src={active.image}
+                  src={optimizedLocalSrc(active.image)}
                   alt={active.label}
                   fill
                   quality={75}
                   className="object-cover object-center"
                   sizes="(max-width: 1024px) 100vw, 66vw"
-                  priority={active.id === offerings[0].id}
                 />
               </motion.div>
             </AnimatePresence>
@@ -175,6 +175,7 @@ export function TechLeader() {
                     aria-label={`${t.techLeader.learnMore} ${active.label}`}
                   >
                     {t.techLeader.learnMore}
+                    <span className="sr-only"> {active.label}</span>
                     <ArrowRight className="size-4" strokeWidth={2.25} />
                   </Link>
                 </motion.div>

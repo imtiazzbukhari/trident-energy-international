@@ -9,6 +9,7 @@ import { Container } from "@/components/ui/Container";
 import { industries as fallbackIndustries } from "@/data/sitemap";
 import { useLocale } from "@/i18n/LocaleProvider";
 import type { CollectionItem } from "@/cms/types";
+import { optimizedLocalSrc } from "@/lib/media";
 
 type IndustryCard = {
   title: string;
@@ -66,7 +67,7 @@ export function Industries({
               type="button"
               onClick={() => scroll("left")}
               className="inline-flex size-11 items-center justify-center rounded-[var(--radius)] border border-[#e5e5e5] text-primary shadow-[0_1px_2px_rgba(0,20,52,0.04)] transition-[border-color,color,transform,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-secondary hover:text-secondary hover:shadow-[0_6px_16px_rgba(0,150,255,0.12)]"
-              aria-label="Previous"
+              aria-label="Previous industries"
             >
               <ArrowLeft className="size-5" strokeWidth={1.5} />
             </button>
@@ -74,7 +75,7 @@ export function Industries({
               type="button"
               onClick={() => scroll("right")}
               className="inline-flex size-11 items-center justify-center rounded-[var(--radius)] border border-[#e5e5e5] text-primary shadow-[0_1px_2px_rgba(0,20,52,0.04)] transition-[border-color,color,transform,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-secondary hover:text-secondary hover:shadow-[0_6px_16px_rgba(0,150,255,0.12)]"
-              aria-label="Next"
+              aria-label="Next industries"
             >
               <ArrowRight className="size-5" strokeWidth={1.5} />
             </button>
@@ -95,7 +96,7 @@ export function Industries({
               className="group card-lift relative flex h-[32rem] w-[78vw] max-w-[20.5rem] shrink-0 flex-col justify-end overflow-hidden rounded-[var(--radius)] bg-[#0a0a0a] shadow-[0_2px_8px_rgba(0,20,52,0.06)] sm:h-[36rem] sm:w-[23rem] sm:max-w-none lg:h-[40rem] lg:w-[24.5rem]"
             >
               <Image
-                src={item.image}
+                src={optimizedLocalSrc(item.image)}
                 alt={item.title}
                 fill
                 quality={75}

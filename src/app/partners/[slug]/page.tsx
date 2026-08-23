@@ -11,7 +11,12 @@ import {
   getIndustryPartner,
   industryPartners,
 } from "@/data/partners";
-import { absoluteUrl } from "@/lib/seo";
+import { buildPageMetadata } from "@/lib/seo";
+import {
+  BreadcrumbJsonLd,
+  WebPageJsonLd,
+} from "@/components/seo/JsonLd";
+import { buildBreadcrumbItems } from "@/lib/breadcrumbs";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -22,12 +27,16 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const partner = getIndustryPartner(slug);
-  if (!partner) return { title: "Partner" };
-  return {
-    title: `${partner.name} | Partners`,
-    description: partner.summary,
-    alternates: { canonical: absoluteUrl(`/partners/${partner.slug}`) },
-  };
+  if (!partner) return { title: "Partner", robots: { index: false, follow: false } };
+  return buildPageMetadata(
+    {
+      metaTitle: `${partner.name} | Partners`,
+      metaDescription: partner.summary,
+      title: partner.name,
+      image: "/images/company-building.png",
+    },
+    `/partners/${partner.slug}`
+  );
 }
 
 export default async function PartnerDetailPage({ params }: Params) {
@@ -39,6 +48,15 @@ export default async function PartnerDetailPage({ params }: Params) {
 
   return (
     <>
+      <WebPageJsonLd
+        path={`/partners/${partner.slug}`}
+        title={partner.name}
+        description={partner.summary}
+        image="/images/company-building.png"
+      />
+      <BreadcrumbJsonLd
+        items={buildBreadcrumbItems(`/partners/${partner.slug}`, partner.name)}
+      />
       <section className="relative isolate mt-16 overflow-hidden bg-dark lg:mt-[4.25rem]">
         <div className="relative flex h-[min(58svh,32rem)] min-h-[22rem] items-end">
           <Image
@@ -170,6 +188,7 @@ export default async function PartnerDetailPage({ params }: Params) {
               <h2 className="section-title">More partners</h2>
               <Link
                 href="/partners"
+                aria-label="View all partners"
                 className="hidden text-sm font-semibold text-[#0096FF] sm:inline-flex sm:items-center sm:gap-1"
               >
                 View all <ArrowRight className="size-3.5" />
